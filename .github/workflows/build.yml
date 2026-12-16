@@ -6,8 +6,6 @@ name: Builds
 on:  # yamllint disable-line rule:truthy
   pull_request: {}
   push:
-    branches:
-      - "**"
     tags:
       - "v*"
   schedule:
@@ -32,11 +30,7 @@ jobs:
       (github.event_name == 'workflow_dispatch') ||
       (
         github.event_name == 'push' &&
-        (
-        github.ref == 'refs/heads/main' ||
-        contains(github.ref, 'refs/tags/v') ||
-        contains(github.event.head_commit.message, '[CI BUILD]')
-        )
+        contains(github.ref, 'refs/tags/v')
       )
     name: Configure Build Parameters
     runs-on: ubuntu-latest
