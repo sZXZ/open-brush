@@ -62,6 +62,7 @@ namespace TiltBrush
                 }
                 SketchSurfacePanel.m_Instance.RequestHideActiveTool(true);
                 SketchSurfacePanel.m_Instance.EnableSpecificTool(m_Tool);
+                FavouritesManager.Instance.NotifyToolSelected(m_Tool);
             }
         }
     }

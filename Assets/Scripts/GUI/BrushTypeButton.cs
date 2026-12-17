@@ -137,6 +137,7 @@ namespace TiltBrush
         override protected void OnButtonPressed()
         {
             BrushController.m_Instance.SetActiveBrush(m_Brush);
+            FavouritesManager.Instance.NotifyBrushSelected(m_Brush);
         }
 
         override public void ResetState()

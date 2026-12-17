@@ -67,6 +67,7 @@ namespace TiltBrush
         protected bool m_AllowBypassHover;
 
         public Vector3 ScaleBase { get { return m_ScaleBase; } }
+        public Texture2D ButtonTexture { get { return m_ButtonTexture; } }
 
         public virtual bool IsAvailable() { return m_CurrentButtonState != ButtonState.Unavailable; }
         public bool IsPressed() { return m_CurrentButtonState == ButtonState.Pressed; }
@@ -449,6 +450,14 @@ namespace TiltBrush
                 m_CurrentButtonState = ButtonState.Untouched;
             }
             SetDescriptionActive(false);
+        }
+
+        // Re-cache the transform values after programmatically repositioning an instantiated
+        // button, since Awake has already recorded the prefab defaults.
+        public void RefreshTransformBase()
+        {
+            m_ZAdjustBase = transform.localPosition.z;
+            m_ScaleBase = transform.localScale;
         }
 
         protected virtual void AdjustButtonPositionAndScale(

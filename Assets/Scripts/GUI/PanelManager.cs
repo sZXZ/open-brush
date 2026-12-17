@@ -505,7 +505,8 @@ namespace TiltBrush
                 type == BasePanel.PanelType.AppSettings || type == BasePanel.PanelType.AppSettingsMobile ||
                 type == BasePanel.PanelType.Sketchbook || type == BasePanel.PanelType.SketchbookMobile ||
                 type == BasePanel.PanelType.Camera || type == BasePanel.PanelType.MemoryWarning ||
-                type == BasePanel.PanelType.Multiplayer || type == BasePanel.PanelType.QuillLibrary;
+                type == BasePanel.PanelType.Multiplayer || type == BasePanel.PanelType.QuillLibrary ||
+                type == BasePanel.PanelType.Favourites;
         }
 
         // Core panels are those that exist in the basic mode experience.  Practically, those that
@@ -565,12 +566,22 @@ namespace TiltBrush
             {
                 // Don't bother with the sketch surface, it's in the Main scene already.
                 BasePanel.PanelType type = (BasePanel.PanelType)i;
+                var prefab = m_PanelMap[i].m_PanelPrefab;
+                if (prefab != null)
+                {
+                    // Explicit enum values don't line up with the panel map indices, so prefer
+                    // the type declared on the prefab when one is available.
+                    BasePanel prefabPanel = prefab.GetComponent<BasePanel>();
+                    if (prefabPanel != null)
+                    {
+                        type = prefabPanel.Type;
+                    }
+                }
                 if (type == BasePanel.PanelType.SketchSurface)
                 {
                     continue;
                 }
 
-                var prefab = m_PanelMap[i].m_PanelPrefab;
                 if (prefab != null && prefab.TryGetComponent<WhatsNewPanel>(out var whatsNew))
                 {
                     StartCoroutine(WhatsNewVideo.CacheMissingPlaceholders(whatsNew));

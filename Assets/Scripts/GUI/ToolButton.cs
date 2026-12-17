@@ -22,6 +22,8 @@ namespace TiltBrush
         [SerializeField] private BaseTool.ToolType m_Tool;
         [SerializeField] private bool m_EatGazeInputOnPress = false;
 
+        public BaseTool.ToolType ToolType { get { return m_Tool; } }
+
         override protected void Awake()
         {
             base.Awake();
@@ -63,6 +65,7 @@ namespace TiltBrush
                 }
                 SketchSurfacePanel.m_Instance.RequestHideActiveTool(true);
                 SketchSurfacePanel.m_Instance.EnableSpecificTool(m_Tool);
+                FavouritesManager.Instance.NotifyToolSelected(m_Tool);
             }
         }
     }

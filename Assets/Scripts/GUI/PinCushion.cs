@@ -157,7 +157,9 @@ namespace TiltBrush
                             }
                             else
                             {
-                                SketchSurfacePanel.m_Instance.EnableSpecificTool(m_Items[m_HighlightedItem].Tool);
+                                BaseTool.ToolType selectedTool = m_Items[m_HighlightedItem].Tool;
+                                SketchSurfacePanel.m_Instance.EnableSpecificTool(selectedTool);
+                                FavouritesManager.Instance.NotifyToolSelected(selectedTool);
                             }
                         }
                         m_HighlightedItem = -1;

@@ -68,6 +68,10 @@ namespace TiltBrush
             }
         }
 
+        public bool RequiresPopup { get { return m_RequiresPopup; } }
+        public bool CenterPopupOnButton { get { return m_CenterPopupOnButton; } }
+        public Vector3 PopupOffset { get { return m_PopupOffset; } }
+
 
         public void SetCommandParameters(int iCommandParam, int iCommandParam2 = -1)
         {
@@ -171,6 +175,7 @@ namespace TiltBrush
 
         override protected void OnButtonPressed()
         {
+            FavouritesManager.Instance.NotifyLabsFeature(this);
             if (m_RequiresPopup)
             {
                 if (m_Manager)

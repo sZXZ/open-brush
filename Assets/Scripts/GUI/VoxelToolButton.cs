@@ -31,6 +31,7 @@ namespace TiltBrush
                 tool.UseEditingModes();
                 if (panel.ActiveTool == tool)
                 {
+                    FavouritesManager.Instance.NotifyToolSelected(BaseTool.ToolType.VoxelTool);
                     UpdateVisuals();
                     return;
                 }

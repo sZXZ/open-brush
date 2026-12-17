@@ -83,7 +83,10 @@ namespace TiltBrush
                 case Setting.SelectRegion:
                     tool.ToggleRegionSelection();
                     if (tool.SelectingRegion)
+                    {
                         SketchSurfacePanel.m_Instance.EnableSpecificTool(BaseTool.ToolType.VoxelTool);
+                        FavouritesManager.Instance.NotifyToolSelected(BaseTool.ToolType.VoxelTool);
+                    }
                     break;
                 case Setting.AlignToGrid:
                     if (!tool.AlignCurrentModelToGrid()) AudioManager.m_Instance.DisabledItemSelect(transform.position);

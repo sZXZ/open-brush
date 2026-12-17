@@ -76,6 +76,7 @@ namespace TiltBrush
                 SketchControlsScript.m_Instance.EatGazeObjectInput();
                 SketchSurfacePanel.m_Instance.RequestHideActiveTool(true);
                 SketchSurfacePanel.m_Instance.EnableSpecificTool(BaseTool.ToolType.CameraPathTool);
+                FavouritesManager.Instance.NotifyToolSelected(BaseTool.ToolType.CameraPathTool);
                 App.Switchboard.TriggerCameraPathModeChanged(m_Mode);
             }
         }

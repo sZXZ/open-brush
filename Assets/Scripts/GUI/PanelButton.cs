@@ -53,6 +53,7 @@ namespace TiltBrush
 
         override protected void OnButtonPressed()
         {
+            FavouritesManager.Instance.NotifyLabsPanelFeature(this);
             // If we're flagged as 'always spawn', make sure we're hidden and always spawn.
             if (m_AlwaysSpawn)
             {
