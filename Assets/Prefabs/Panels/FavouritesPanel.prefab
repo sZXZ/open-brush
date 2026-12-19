@@ -285,8 +285,8 @@ MonoBehaviour:
   m_PopUpGazeDuration: 0.2
   m_PromoBorders:
   - {fileID: 23000010265477920}
-  m_ItemButtonPrefab: {fileID: 2630224399012238907, guid: 2164cc5da70667dcfd53f9e162e4f4c2, type: 3}
-  m_EditButtonPrefab: {fileID: 2630224399012238907, guid: 267d3d80d36d1fee14bb21e5e80a875c, type: 3}
+  m_ItemButtonPrefab: {fileID: 2323353000080118199, guid: 2164cc5da70667dcfd53f9e162e4f4c2, type: 3}
+  m_EditButtonPrefab: {fileID: 2323353000080118199, guid: 267d3d80d36d1fee14bb21e5e80a875c, type: 3}
   references:
     version: 2
     RefIds: []
